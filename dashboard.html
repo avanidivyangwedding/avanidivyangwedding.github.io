@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avani &amp; Divyang | Private Wedding Database &amp; Analytics</title>
+  <link rel="icon" type="image/png" href="assets/images/ad-logo-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --pastel-rose: #d6a4a9;
+      --pastel-rose-light: #fbf4f4;
+      --pastel-rose-deep: #7a3e46;
+      --pastel-sage: #8fa896;
+      --pastel-sage-light: #f0f5f2;
+      --pastel-sage-deep: #47634f;
+      --pastel-champagne: #caa87a;
+      --pastel-bg: #faf8f5;
+      --pastel-card: #ffffff;
+      --text-dark: #2b2220;
+      --text-muted: #6e5d59;
+      --card-border: rgba(197, 166, 124, 0.28);
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      --font-royal: 'Cinzel', serif;
+      --font-display: 'Playfair Display', serif;
+      --font-serif: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--pastel-bg);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding: 30px 20px 80px;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 65% 45% at 15% 10%, rgba(243, 215, 200, 0.3) 0%, transparent 70%),
+        radial-gradient(ellipse 65% 45% at 85% 90%, rgba(220, 230, 223, 0.3) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .dashboard-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .dashboard-header {
+      text-align: center;
+      margin-bottom: 35px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .dash-logo {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 12px;
+    }
+    .dash-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--pastel-rose-deep);
+      background: var(--pastel-rose-light);
+      border: 1px solid var(--card-border);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .dash-title {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--pastel-rose-deep);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .dash-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Metric Cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .metric-card {
+      background: var(--pastel-card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .metric-card:hover { 
+      transform: translateY(-2px);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.06);
+    }
+    .metric-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .icon-bless { background: #fbf0f1; color: #a85860; }
+    .icon-visits { background: #eef5f0; color: #47634f; }
+    .icon-devices { background: #fbf5ea; color: #9c733b; }
+    .icon-active { background: #f3f0f7; color: #5a5482; }
+
+    .metric-val {
+      font-family: var(--font-royal);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.1;
+    }
+    .metric-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Actions Bar */
+    .actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--pastel-card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    }
+    .actions-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--card-border);
+      background: var(--pastel-card);
+      color: var(--text-dark);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-action:hover {
+      background: var(--pastel-rose-deep);
+      color: #fff;
+      border-color: var(--pastel-rose-deep);
+      transform: translateY(-1px);
+    }
+    .btn-primary-action {
+      background: linear-gradient(135deg, var(--pastel-rose) 0%, var(--pastel-champagne) 100%);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(214, 164, 169, 0.35);
+    }
+    .btn-primary-action:hover {
+      background: var(--pastel-rose-deep);
+      color: #fff;
+    }
+
+    /* Language Switcher Filter on Dashboard */
+    .filter-tabs-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--pastel-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 25px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .filter-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-tab-btn.active {
+      background: var(--pastel-rose-deep);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(122, 62, 70, 0.25);
+    }
+
+    /* Section Cards */
+    .dash-section {
+      background: var(--pastel-card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 30px;
+    }
+    .dash-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(197, 166, 124, 0.2);
+    }
+    .dash-section-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--pastel-rose-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-input {
+      padding: 8px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      width: 220px;
+      background: #fff;
+    }
+    .search-input:focus {
+      border-color: var(--pastel-rose);
+      box-shadow: 0 0 0 3px rgba(214, 164, 169, 0.2);
+    }
+
+    /* Device Analytics Cards & Table */
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .device-stat-card {
+      background: var(--pastel-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: transform 0.2s ease;
+    }
+    .device-stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+    .device-icon-box {
+      font-size: 24px;
+      flex-shrink: 0;
+      background: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--card-border);
+    }
+    .device-info { flex: 1; }
+    .device-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+    .device-tags-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .device-count-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #edf5ef;
+      color: var(--pastel-sage-deep);
+    }
+    .device-lang-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 10px;
+      background: #fbf2f2;
+      color: var(--pastel-rose-deep);
+    }
+    .device-last-seen {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Blessings Table */
+    .table-responsive {
+      overflow-x: auto;
+    }
+    .custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .custom-table th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--pastel-bg);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-bottom: 2px solid var(--card-border);
+    }
+    .custom-table td {
+      padding: 14px;
+      border-bottom: 1px solid rgba(197, 166, 124, 0.18);
+      vertical-align: top;
+    }
+    .custom-table tr:hover {
+      background: rgba(251, 244, 244, 0.5);
+    }
+    .sender-name-cell {
+      font-weight: 700;
+      color: var(--pastel-rose-deep);
+      font-family: var(--font-display);
+      font-size: 16px;
+    }
+    .device-pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #f9f3ec;
+      color: #8c6434;
+      font-weight: 500;
+      border: 1px solid rgba(197, 166, 124, 0.25);
+    }
+    .lang-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .lang-badge-en { background: #eaf1fb; color: #1e549f; }
+    .lang-badge-gu { background: #fdf0e6; color: #a45310; }
+
+    .message-text {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--text-dark);
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .time-cell {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Live pulse indicator */
+    .live-pulse {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2e7d32;
+      box-shadow: 0 0 0 rgba(46, 125, 50, 0.4);
+      animation: pulse 1.8s infinite;
+      margin-right: 6px;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(46, 125, 50, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- Header -->
+    <header class="dashboard-header">
+      <img src="assets/images/ad-logo-transparent.png" alt="AD Monogram" class="dash-logo" style="width: 115px; height: auto;">
+      <div>
+        <span class="dash-badge"><span class="live-pulse"></span>Live Couple Analytics &amp; Database</span>
+      </div>
+      <h1 class="dash-title">Avani &amp; Divyang Wedding Database</h1>
+      <p class="dash-sub">Confidential couple dashboard for device visits, language-segmented data, and guest blessings</p>
+    </header>
+
+    <!-- Stat Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon icon-bless">💌</div>
+        <div>
+          <div id="stat-blessings-count" class="metric-val">0</div>
+          <div class="metric-label">Blessings Received</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon icon-visits">👁️</div>
+        <div>
+          <div id="stat-visits-count" class="metric-val">0</div>
+          <div class="metric-label">Total Visits / Opens</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon icon-devices">📱</div>
+        <div>
+          <div id="stat-devices-count" class="metric-val">0</div>
+          <div class="metric-label">Devices Detected</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon icon-active">⏱️</div>
+        <div>
+          <div id="stat-last-activity" class="metric-val" style="font-size: 18px;">Active</div>
+          <div class="metric-label">Last Activity</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Action Controls -->
+    <div class="actions-bar">
+      <div class="actions-left">
+        <button type="button" class="btn-action btn-primary-action" onclick="downloadBlessingsCSV()">
+          📥 Download Excel / CSV
+        </button>
+        <button type="button" id="btn-copy-all" class="btn-action" onclick="copyAllBlessings()">
+          📋 Copy All Blessings
+        </button>
+        <button type="button" class="btn-action" onclick="refreshData()">
+          🔄 Refresh Live Data
+        </button>
+        <button type="button" class="btn-action" onclick="clearLocalCache()" style="color: #b91c1c;" title="Purge any old sample data and re-sync fresh from cloud">
+          🗑️ Reset / Re-sync
+        </button>
+      </div>
+
+      <div>
+        <a href="index.html" class="btn-action" target="_blank">
+          🌸 Open Invitation Page
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION 1: Device Breakdown (iOS, Android, Mac, Windows, Linux) -->
+    <section class="dash-section">
+      <div class="dash-section-header">
+        <h2 class="dash-section-title">
+          <span>📱</span> Devices Used to Open Invitation
+        </h2>
+        <span id="device-summary-pill" style="font-size: 12px; color: var(--text-muted);">Real-time device &amp; browser tracking</span>
+      </div>
+
+      <div id="devices-container" class="devices-grid">
+        <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 20px;">
+          Collecting device logs...
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Complete Blessings Database with English / Gujarati Language Filter -->
+    <section class="dash-section">
+      <div class="dash-section-header">
+        <h2 class="dash-section-title">
+          <span>💌</span> Blessings Database
+        </h2>
+        
+        <!-- Language Filter Tabs -->
+        <div class="filter-tabs-group">
+          <button type="button" class="filter-tab-btn active" onclick="setLanguageFilter('all', this)">All Blessings (<span id="count-all">0</span>)</button>
+          <button type="button" class="filter-tab-btn" onclick="setLanguageFilter('en', this)">🇬🇧 English (<span id="count-en">0</span>)</button>
+          <button type="button" class="filter-tab-btn" onclick="setLanguageFilter('gu', this)">🇮🇳 ગુજરાતી (<span id="count-gu">0</span>)</button>
+        </div>
+
+        <input type="text" id="blessing-search" class="search-input" placeholder="Search by name, city, device..." oninput="filterBlessings()">
+      </div>
+
+      <div class="table-responsive">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th style="width: 45px;">#</th>
+              <th>Guest Name</th>
+              <th>Language</th>
+              <th>City / Relation</th>
+              <th>Device Used</th>
+              <th>Date &amp; Time</th>
+              <th>Blessings Message</th>
+            </tr>
+          </thead>
+          <tbody id="blessings-table-body">
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 30px; color: var(--text-muted);">
+                Loading blessings data...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const BLESSINGS_KEY = 'divyang_avani_blessings_v1';
+    const ARCHIVE_KEY = 'divyang_avani_permanent_blessings_archive';
+    const NTFY_BLESSINGS = 'https://ntfy.sh/divyang_avani_mrg_blessings';
+    const NTFY_VISITS = 'https://ntfy.sh/divyang_avani_mrg_visits';
+
+    let allBlessings = [];
+    let currentFilterLang = 'all';
+
+    // List of any previous sample/mock names to purge
+    const DUMMY_NAMES = [
+      'રમેશભાઈ અને કોકિલાબેન મકવાણા',
+      'Pravinbhai & Hansaben Rathod',
+      'Bhavin, Neha & Kids',
+      'Ketan & Family',
+      'Dr. Aniket & Neha Shah',
+      'હસમુખભાઈ અને જયાબેન રાઠોડ',
+      'Rameshbhai & Kokilaben Makwana',
+      'પરીક્ષણ મહેમાન (Test Guest)'
+    ];
+
+    // Helper: Determine if submission was made from Gujarati landing page
+    function isGujaratiSubmission(item) {
+      if (!item) return false;
+      if (item.langCode === 'gu' || item.language === 'ગુજરાતી' || item.lang === 'gu' || item.lang === 'ગુજરાતી') {
+        return true;
+      }
+      if (item.langCode === 'en' || item.language === 'English' || item.lang === 'en' || item.lang === 'English') {
+        return false;
+      }
+      // Fallback only if metadata is missing
+      return /[\u0A80-\u0AFF]/.test((item.message || '') + (item.name || ''));
+    }
+
+    // Load real blessings from browser persistent storage (Zero dummy data)
+    function loadBlessingsFromStorage() {
+      try {
+        const stored = localStorage.getItem(BLESSINGS_KEY) || localStorage.getItem(ARCHIVE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            allBlessings = parsed.filter(b => b && b.name && !DUMMY_NAMES.includes(b.name.trim()) && !String(b.id || '').startsWith('sample-'));
+            return;
+          }
+        }
+      } catch (e) {}
+      allBlessings = [];
+    }
+
+    // Fetch visits from cloud topic across primary & backup channels
+    async function fetchLiveVisits() {
+      const endpoints = [
+        `${NTFY_VISITS}/json?poll=1&since=all`,
+        `${NTFY_VISITS}_backup/json?poll=1&since=all`
+      ];
+
+      let totalVisits = 0;
+      const devMap = {};
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url);
+          const text = await res.text();
+          if (!text) continue;
+          const lines = text.trim().split('\n');
+
+          lines.forEach(line => {
+            try {
+              const data = JSON.parse(line);
+              if (data.event === 'message') {
+                totalVisits++;
+                let devName = 'Mobile Device';
+                let lastSeen = new Date(data.time * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                let langUsed = 'English';
+
+                // Try to parse structured payload
+                if (data.message && data.message.startsWith('{')) {
+                  try {
+                    const parsed = JSON.parse(data.message);
+                    if (parsed.device) devName = parsed.device;
+                    if (parsed.language) langUsed = parsed.language;
+                  } catch (e) {}
+                } else if (data.title && data.title.startsWith('Visit:')) {
+                  devName = data.title.replace('Visit:', '').replace(/\[.*\]/, '').replace(/\(#\d+\)/, '').trim();
+                  if (data.title.includes('ગુજરાતી')) langUsed = 'ગુજરાતી';
+                }
+
+                if (!devMap[devName]) {
+                  devMap[devName] = { count: 1, lastSeen: lastSeen, lang: langUsed };
+                } else {
+                  devMap[devName].count += 1;
+                  devMap[devName].lastSeen = lastSeen;
+                }
+              }
+            } catch (e) {}
+          });
+        } catch (e) {}
+      }
+
+      document.getElementById('stat-visits-count').innerText = totalVisits;
+      document.getElementById('stat-devices-count').innerText = Object.keys(devMap).length;
+      renderDevices(devMap);
+    }
+
+    // Fetch live blessings from cloud across primary & backup channels
+    async function fetchLiveBlessings() {
+      const endpoints = [
+        `${NTFY_BLESSINGS}/json?poll=1&since=all`,
+        `${NTFY_BLESSINGS}_backup/json?poll=1&since=all`
+      ];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url);
+          const text = await res.text();
+          if (!text) continue;
+          const lines = text.trim().split('\n');
+          lines.forEach(line => {
+            try {
+              const data = JSON.parse(line);
+              if (data.event === 'message' && data.message) {
+                try {
+                  const bObj = JSON.parse(data.message);
+                  if (bObj && bObj.name) {
+                    if (DUMMY_NAMES.includes(bObj.name.trim())) return;
+                    const exists = allBlessings.some(item => (bObj.id && item.id === bObj.id) || (item.name === bObj.name && item.message === bObj.message));
+                    if (!exists) {
+                      allBlessings.unshift(bObj);
+                    }
+                  }
+                } catch (e) {
+                  // Fallback for simple text messages
+                  const sender = data.title ? data.title.replace('Blessing:', '').replace(/\[.*\]/, '').replace(/\(.*\)/, '').trim() : 'Guest';
+                  if (sender && !DUMMY_NAMES.includes(sender)) {
+                    const isGuTitle = data.title && data.title.includes('ગુજરાતી');
+                    if (!allBlessings.some(item => item.name === sender && item.message === data.message)) {
+                      allBlessings.unshift({
+                        name: sender,
+                        city: 'Well-wisher',
+                        device: 'Mobile Device',
+                        language: isGuTitle ? 'ગુજરાતી' : 'English',
+                        langCode: isGuTitle ? 'gu' : 'en',
+                        message: data.message,
+                        dateDisplay: new Date(data.time * 1000).toLocaleDateString('en-GB')
+                      });
+                    }
+                  }
+                }
+              }
+            } catch (e) {}
+          });
+        } catch (e) {}
+      }
+
+      // Permanent local preservation (couple never loses any blessing)
+      try {
+        localStorage.setItem(BLESSINGS_KEY, JSON.stringify(allBlessings));
+        localStorage.setItem(ARCHIVE_KEY, JSON.stringify(allBlessings));
+      } catch (e) {}
+
+      updateCounts();
+      filterBlessings();
+    }
+
+    // Update counts based strictly on interface language
+    function updateCounts() {
+      const guCount = allBlessings.filter(b => isGujaratiSubmission(b)).length;
+      const enCount = allBlessings.length - guCount;
+
+      document.getElementById('stat-blessings-count').innerText = allBlessings.length;
+      document.getElementById('count-all').innerText = allBlessings.length;
+      document.getElementById('count-en').innerText = enCount;
+      document.getElementById('count-gu').innerText = guCount;
+    }
+
+    // Language filter tab selection
+    window.setLanguageFilter = function(lang, btn) {
+      currentFilterLang = lang;
+      document.querySelectorAll('.filter-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      filterBlessings();
+    };
+
+    // Render device cards
+    function renderDevices(devMap) {
+      const container = document.getElementById('devices-container');
+      if (!container) return;
+
+      const keys = Object.keys(devMap);
+      if (keys.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; padding: 25px; text-align: center; color: var(--pastel-text-muted); font-size: 14px; background: rgba(255,255,255,0.7); border-radius: 12px; border: 1px dashed rgba(165,130,110,0.25);">
+            📱 No device visits recorded yet.<br>
+            <span style="font-size: 13px; opacity: 0.85;">As soon as anyone opens the invitation link on an iPhone, Android phone, Mac, or Windows PC, their device details and open counts will appear here automatically.</span>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = keys.map(dev => {
+        let icon = '📱';
+        if (/Mac|MacBook/i.test(dev)) icon = '💻';
+        else if (/Windows|PC/i.test(dev)) icon = '🖥️';
+        else if (/Linux/i.test(dev)) icon = '🐧';
+        else if (/iPad|Tablet/i.test(dev)) icon = '📟';
+
+        const info = devMap[dev];
+        const langTag = info.lang ? `<span class="device-lang-tag">${info.lang}</span>` : '';
+
+        return `
+          <div class="device-stat-card">
+            <div class="device-icon-box">${icon}</div>
+            <div class="device-info">
+              <div class="device-name">${escapeHtml(dev)}</div>
+              <div class="device-tags-row">
+                <span class="device-count-tag">Opened ${info.count} times</span>
+                ${langTag}
+              </div>
+              <div class="device-last-seen">Last active: ${info.lastSeen}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render blessings table - preserves 100% exact raw text as submitted
+    function renderBlessingsTable(list) {
+      const tbody = document.getElementById('blessings-table-body');
+      if (!tbody) return;
+
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 40px 20px; color: var(--pastel-text-muted);">
+              <div style="font-size: 32px; margin-bottom: 8px;">💌</div>
+              <strong style="color: var(--pastel-navy); display: block; font-size: 16px; margin-bottom: 4px;">No blessings in this view yet</strong>
+              <span style="font-size: 13px;">Blessings sent from any phone (iPhone, Android) or computer will appear here in real time.</span>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map((item, index) => {
+        const isGu = isGujaratiSubmission(item);
+        const langBadge = isGu 
+          ? `<span class="lang-badge lang-badge-gu">🇮🇳 ગુજરાતી</span>`
+          : `<span class="lang-badge lang-badge-en">🇬🇧 English</span>`;
+
+        const deviceTag = item.device ? `<span class="device-pill">📱 ${escapeHtml(item.device)}</span>` : '<span class="device-pill">Online</span>';
+        
+        // Exact raw text as sent - not modified!
+        const rawName = item.name ? item.name : 'Guest';
+        const rawCity = item.city ? item.city : '-';
+        const rawMsg = item.message ? item.message : '';
+
+        return `
+          <tr>
+            <td style="font-weight: 700; color: var(--pastel-text-muted);">${index + 1}</td>
+            <td class="sender-name-cell">${escapeHtml(rawName)}</td>
+            <td>${langBadge}</td>
+            <td>${escapeHtml(rawCity)}</td>
+            <td>${deviceTag}</td>
+            <td class="time-cell">${escapeHtml(item.dateDisplay || 'Jan 2027')}</td>
+            <td class="message-text">“${escapeHtml(rawMsg)}”</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Search and Language filter
+    window.filterBlessings = function () {
+      const query = (document.getElementById('blessing-search').value || '').toLowerCase();
+      
+      const filtered = allBlessings.filter(item => {
+        const isGu = isGujaratiSubmission(item);
+        
+        // Strict Language filter match based on landing page mode
+        if (currentFilterLang === 'en' && isGu) return false;
+        if (currentFilterLang === 'gu' && !isGu) return false;
+
+        // Search text match across all fields
+        return (item.name && item.name.toLowerCase().includes(query)) ||
+               (item.city && item.city.toLowerCase().includes(query)) ||
+               (item.message && item.message.toLowerCase().includes(query)) ||
+               (item.device && item.device.toLowerCase().includes(query));
+      });
+
+      renderBlessingsTable(filtered);
+    };
+
+    // Download CSV - preserves exact raw text with correct language column
+    window.downloadBlessingsCSV = function () {
+      if (!allBlessings || allBlessings.length === 0) {
+        alert('No blessings recorded yet.');
+        return;
+      }
+
+      let csv = '\uFEFF'; // UTF-8 BOM
+      csv += 'Sr No,Guest Name,Submission Language,City / Relation,Device Used,Date & Time,Blessings Message\n';
+
+      allBlessings.forEach((item, idx) => {
+        const isGu = isGujaratiSubmission(item);
+        const lang = isGu ? 'Gujarati' : 'English';
+        const name = (item.name || '').replace(/"/g, '""');
+        const city = (item.city || '').replace(/"/g, '""');
+        const dev = (item.device || '').replace(/"/g, '""');
+        const time = (item.dateDisplay || '').replace(/"/g, '""');
+        const msg = (item.message || '').replace(/"/g, '""').replace(/\n/g, ' ');
+
+        csv += `"${idx + 1}","${name}","${lang}","${city}","${dev}","${time}","${msg}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `Avani_Divyang_Wedding_Blessings_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    };
+
+    // Copy All
+    window.copyAllBlessings = function () {
+      if (!allBlessings || allBlessings.length === 0) {
+        alert('No blessings recorded yet.');
+        return;
+      }
+
+      let text = `🌸 AVANI & DIVYANG WEDDING BLESSINGS DATABASE 🌸\n`;
+      text += `Total Blessings: ${allBlessings.length}\n`;
+      text += `==============================================\n\n`;
+
+      allBlessings.forEach((item, idx) => {
+        const isGu = isGujaratiSubmission(item);
+        const langStr = isGu ? '[ગુજરાતી Mode]' : '[English Mode]';
+        text += `${idx + 1}. ${item.name} ${langStr} (${item.city || 'Guest'}) [${item.device || 'Mobile'}]\n`;
+        text += `   "${item.message}"\n`;
+        text += `   Date: ${item.dateDisplay || 'Jan 2027'}\n\n`;
+      });
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btn-copy-all');
+        const orig = btn.innerText;
+        btn.innerText = '✓ Copied to Clipboard!';
+        btn.style.background = '#2e7d32';
+        btn.style.color = '#fff';
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 3000);
+      });
+    };
+
+    window.refreshData = function () {
+      fetchLiveVisits();
+      fetchLiveBlessings();
+    };
+
+    window.clearLocalCache = function () {
+      if (confirm('Clear local browser cache and reload fresh real-time data from cloud?')) {
+        localStorage.removeItem(BLESSINGS_KEY);
+        localStorage.removeItem(ARCHIVE_KEY);
+        allBlessings = [];
+        fetchLiveBlessings();
+        fetchLiveVisits();
+      }
+    };
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Initialize on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadBlessingsFromStorage();
+      updateCounts();
+      filterBlessings();
+      fetchLiveVisits();
+      fetchLiveBlessings();
+
+      // Real-time automatic polling every 8 seconds
+      setInterval(() => {
+        fetchLiveBlessings();
+        fetchLiveVisits();
+      }, 8000);
+    });
+  </script>
+</body>
+</html>
